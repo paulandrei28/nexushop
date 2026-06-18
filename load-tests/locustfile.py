@@ -16,8 +16,7 @@ Usage:
 import random
 import string
 
-from locust import HttpUser, between, task, events
-from locust.exception import StopUser
+from locust import HttpUser, between, task
 
 
 def random_email():

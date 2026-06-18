@@ -1,8 +1,7 @@
 import json
 import logging
 import time
-from functools import wraps
-from typing import Any, Callable, Optional
+from typing import Callable, Optional
 
 import pika
 
@@ -47,7 +46,8 @@ class RabbitMQConnection:
                 time.sleep(wait)
 
         raise ConnectionError(
-            f"[{self.service_name}] Failed to connect to RabbitMQ after {max_retries} attempts"
+            f"[{self.service_name}] Failed to connect to RabbitMQ"
+            f" after {max_retries} attempts"
         )
 
     def close(self):

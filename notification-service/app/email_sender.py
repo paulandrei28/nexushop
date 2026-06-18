@@ -31,7 +31,8 @@ def send_order_failed_email(order_id: str, customer_email: str, reason: str):
     <html>
     <body>
         <h2>Order Could Not Be Processed</h2>
-        <p>We are sorry, but your order <strong>{order_id}</strong> could not be completed.</p>
+        <p>We are sorry, but your order <strong>{order_id}</strong>
+        could not be completed.</p>
         <p><strong>Reason:</strong> {reason}</p>
         <p>Please try again or contact support.</p>
     </body>

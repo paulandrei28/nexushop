@@ -17,7 +17,7 @@ def setup_flask_metrics(app, service_name):
 
     @app.before_request
     def _before():
-        from flask import request, g
+        from flask import g
 
         g.start_time = time.time()
         REQUESTS_IN_PROGRESS.labels(service=service_name).inc()

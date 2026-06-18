@@ -4,7 +4,7 @@ from typing import Optional
 
 import jwt
 from fastapi import HTTPException, Request
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import HTTPBearer
 
 from app.config import settings
 

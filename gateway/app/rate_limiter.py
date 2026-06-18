@@ -78,7 +78,10 @@ async def check_rate_limit(request: Request):
             )
             raise HTTPException(
                 status_code=429,
-                detail=f"Rate limit exceeded. Max {max_requests} requests per {window}s",
+                detail=(
+                    f"Rate limit exceeded."
+                    f" Max {max_requests} requests per {window}s"
+                ),
             )
     except HTTPException:
         raise

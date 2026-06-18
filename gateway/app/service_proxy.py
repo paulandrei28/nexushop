@@ -202,7 +202,9 @@ def _service_unavailable_response(service_name: str) -> httpx.Response:
         json={
             "error": "Service temporarily unavailable",
             "service": service_name,
-            "detail": "Circuit breaker is open or service unreachable. Retrying shortly.",
+            "detail": (
+                "Circuit breaker is open or service" " unreachable. Retrying shortly."
+            ),
         },
     )
 

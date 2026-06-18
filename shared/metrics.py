@@ -1,6 +1,5 @@
 """Prometheus metrics helpers for microservices."""
 
-import time
 from prometheus_client import (
     Counter,
     Histogram,
@@ -8,7 +7,6 @@ from prometheus_client import (
     Info,
     generate_latest,
     CONTENT_TYPE_LATEST,
-    CollectorRegistry,
     REGISTRY,
 )
 

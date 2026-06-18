@@ -8,12 +8,10 @@ os.environ["INVENTORY_SERVICE_URL"] = "http://inventory-service:8000"
 os.environ["USER_SERVICE_URL"] = "http://user-service:8000"
 
 import pytest
-from unittest.mock import AsyncMock, patch
 
 from httpx import ASGITransport, AsyncClient
 
 from app.main import app
-from app.rate_limiter import _redis_pool
 
 
 @pytest.fixture

@@ -43,7 +43,7 @@ test-local: ## Run tests locally (no Docker)
 
 lint: ## Run linters (black + flake8)
 	black --check .
-	flake8 --max-line-length=88 --extend-ignore=E203,W503 --exclude=node_modules,dist,.angular,__pycache__,venv .
+	flake8 --max-line-length=88 --extend-ignore=E203,W503,E402 --exclude=node_modules,dist,.angular,__pycache__,venv .
 
 format: ## Auto-format code with black
 	black .

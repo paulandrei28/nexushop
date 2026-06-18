@@ -50,7 +50,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="NexuShop API Gateway",
-    description="Unified entry point with JWT auth, rate limiting, and circuit breakers",
+    description=(
+        "Unified entry point with JWT auth," " rate limiting, and circuit breakers"
+    ),
     version="1.0.0",
     lifespan=lifespan,
 )
