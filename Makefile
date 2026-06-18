@@ -1,4 +1,4 @@
-.PHONY: up down build logs test lint clean seed help
+.PHONY: up down build logs test lint clean seed help load-test
 
 COMPOSE = docker compose
 
@@ -31,17 +31,19 @@ test: ## Run all unit tests
 	$(COMPOSE) exec product-service pytest tests/ -v
 	$(COMPOSE) exec order-service pytest tests/ -v
 	$(COMPOSE) exec inventory-service pytest tests/ -v
+	$(COMPOSE) exec user-service pytest tests/ -v
 	$(COMPOSE) exec gateway pytest tests/ -v
 
 test-local: ## Run tests locally (no Docker)
 	cd product-service && python -m pytest tests/ -v
 	cd order-service && python -m pytest tests/ -v
 	cd inventory-service && python -m pytest tests/ -v
+	cd user-service && python -m pytest tests/ -v
 	cd gateway && python -m pytest tests/ -v
 
 lint: ## Run linters (black + flake8)
 	black --check .
-	flake8 --max-line-length=88 --extend-ignore=E203 .
+	flake8 --max-line-length=88 --extend-ignore=E203,W503 --exclude=node_modules,dist,.angular,__pycache__,venv .
 
 format: ## Auto-format code with black
 	black .
@@ -61,3 +63,17 @@ health: ## Check health of all services
 	@echo "Order Service:" && curl -s http://localhost:8002/health | python -m json.tool || echo "DOWN"
 	@echo "Inventory Service:" && curl -s http://localhost:8003/health | python -m json.tool || echo "DOWN"
 	@echo "Notification Service:" && curl -s http://localhost:8004/health | python -m json.tool || echo "DOWN"
+	@echo "User Service:" && curl -s http://localhost:8005/health | python -m json.tool || echo "DOWN"
+
+load-test: ## Run Locust load tests (usage: make load-test or make load-test USERS=50 RATE=5)
+	@echo "Starting Locust -- open http://localhost:8089"
+	cd load-tests && pip install -q -r requirements.txt && \
+		locust -f locustfile.py --host=http://localhost:8000 \
+		$(if $(USERS),--users $(USERS),) \
+		$(if $(RATE),--spawn-rate $(RATE),)
+
+load-test-headless: ## Run load test without UI (usage: make load-test-headless USERS=20 RATE=2 TIME=60s)
+	cd load-tests && pip install -q -r requirements.txt && \
+		locust -f locustfile.py --host=http://localhost:8000 \
+		--headless --users $(or $(USERS),20) --spawn-rate $(or $(RATE),2) \
+		--run-time $(or $(TIME),60s) --html load-test-report.html

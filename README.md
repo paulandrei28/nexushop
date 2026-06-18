@@ -246,7 +246,11 @@ curl http://localhost:8002/orders/<order-id>
 ├── scripts/
 │   ├── init-databases.sql      # Creates per-service databases
 │   └── seed_data.py            # Sample product data
-└── .github/workflows/          # CI/CD pipelines (Phase 6)
+├── load-tests/                 # Locust performance benchmarks
+│   ├── locustfile.py           # Traffic simulation (shoppers + browsers)
+│   └── requirements.txt
+└── .github/workflows/          # CI/CD pipelines
+    └── ci.yml                  # Lint, test, build, integration
 ```
 
 ## Observability
@@ -273,4 +277,43 @@ All services are instrumented with OpenTelemetry and export traces via OTLP/gRPC
 - [x] Phase 3: API Gateway + Self-Healing patterns
 - [x] Phase 4: Observability (Prometheus, Grafana, Jaeger)
 - [x] Phase 5: Angular Frontend (product browsing, cart, checkout, order tracking)
-- [ ] Phase 6: CI/CD + Load Testing + Polish
+- [x] Phase 6: CI/CD + Load Testing + Polish
+
+## CI/CD Pipeline
+
+GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and PR to `main`:
+
+```
+lint (black + flake8)
+  |
+  +---> test-product-service
+  +---> test-order-service
+  +---> test-inventory-service
+  +---> test-user-service
+  +---> test-gateway
+  +---> test-frontend (Angular build)
+          |
+          +---> docker-build (all images)
+                  |
+                  +---> integration (full stack smoke tests)
+```
+
+- **Lint**: black formatting check + flake8 linting
+- **Unit Tests**: Each service tested in parallel with pytest
+- **Frontend Build**: Angular production build verification
+- **Docker Build**: All service images build successfully
+- **Integration Tests**: Full stack up via Docker Compose -- health checks, auth flow, and order saga smoke tests
+
+## Load Testing
+
+[Locust](https://locust.io/) simulates realistic e-commerce traffic patterns:
+
+```bash
+# Interactive mode (web UI at http://localhost:8089)
+make load-test
+
+# Headless mode with report
+make load-test-headless USERS=50 RATE=5 TIME=120s
+```
+
+**Traffic mix**: 60% product browsing, 20% order placement (full saga), 15% search/filter, 5% auth flow. Two user classes: authenticated shoppers and anonymous browsers.
