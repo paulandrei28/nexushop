@@ -39,7 +39,7 @@ def handle_order_created(message: dict, app):
                 order_id=order_id,
                 product_id=product_id,
                 quantity=quantity,
-                status="reserved",
+                status=Reservation.STATUS_RESERVED,
             )
             db.session.add(reservation)
             reservations.append(reservation)
@@ -70,7 +70,7 @@ def handle_order_confirmed(message: dict, app):
 
     with app.app_context():
         reservations = Reservation.query.filter_by(
-            order_id=order_id, status="reserved"
+            order_id=order_id, status=Reservation.STATUS_RESERVED
         ).all()
 
         for res in reservations:
@@ -78,7 +78,7 @@ def handle_order_confirmed(message: dict, app):
             if inv:
                 inv.quantity -= res.quantity
                 inv.reserved -= res.quantity
-            res.status = "confirmed"
+            res.status = Reservation.STATUS_CONFIRMED
 
         db.session.commit()
         logger.info("Confirmed stock deduction for order %s", order_id)
@@ -90,14 +90,14 @@ def handle_order_failed(message: dict, app):
 
     with app.app_context():
         reservations = Reservation.query.filter_by(
-            order_id=order_id, status="reserved"
+            order_id=order_id, status=Reservation.STATUS_RESERVED
         ).all()
 
         for res in reservations:
             inv = InventoryItem.query.filter_by(product_id=res.product_id).first()
             if inv:
                 inv.reserved -= res.quantity
-            res.status = "released"
+            res.status = Reservation.STATUS_RELEASED
 
         db.session.commit()
         logger.info("Released stock for failed order %s", order_id)

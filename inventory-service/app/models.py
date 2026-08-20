@@ -4,6 +4,10 @@ from datetime import datetime, timezone
 from app.extensions import db
 
 
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
 class InventoryItem(db.Model):
     __tablename__ = "inventory"
 
@@ -17,13 +21,13 @@ class InventoryItem(db.Model):
     reserved = db.Column(db.Integer, nullable=False, default=0)
     created_at = db.Column(
         db.DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
         nullable=False,
     )
     updated_at = db.Column(
         db.DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
+        default=utc_now,
+        onupdate=utc_now,
         nullable=False,
     )
 
@@ -46,6 +50,10 @@ class InventoryItem(db.Model):
 class Reservation(db.Model):
     __tablename__ = "reservations"
 
+    STATUS_RESERVED = "reserved"
+    STATUS_CONFIRMED = "confirmed"
+    STATUS_RELEASED = "released"
+
     id = db.Column(
         db.String(36),
         primary_key=True,
@@ -54,12 +62,10 @@ class Reservation(db.Model):
     order_id = db.Column(db.String(36), nullable=False, index=True)
     product_id = db.Column(db.String(36), nullable=False)
     quantity = db.Column(db.Integer, nullable=False)
-    status = db.Column(
-        db.String(20), nullable=False, default="reserved"
-    )  # reserved, confirmed, released
+    status = db.Column(db.String(20), nullable=False, default=STATUS_RESERVED)
     created_at = db.Column(
         db.DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
         nullable=False,
     )
 
@@ -86,7 +92,7 @@ class StockWatcher(db.Model):
     email = db.Column(db.String(255), nullable=False)
     created_at = db.Column(
         db.DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
         nullable=False,
     )
 

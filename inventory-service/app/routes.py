@@ -110,7 +110,7 @@ def reserve_stock(product_id):
         order_id=order_id,
         product_id=product_id,
         quantity=quantity,
-        status="reserved",
+        status=Reservation.STATUS_RESERVED,
     )
     db.session.add(reservation)
     db.session.commit()
@@ -128,7 +128,7 @@ def reserve_stock(product_id):
 def confirm_reservation(order_id):
     """Confirm reservations for an order (deduct from stock)."""
     reservations = Reservation.query.filter_by(
-        order_id=order_id, status="reserved"
+        order_id=order_id, status=Reservation.STATUS_RESERVED
     ).all()
     if not reservations:
         return jsonify({"error": "No reservations found for order"}), 404
@@ -138,7 +138,7 @@ def confirm_reservation(order_id):
         if item:
             item.quantity -= res.quantity
             item.reserved -= res.quantity
-        res.status = "confirmed"
+        res.status = Reservation.STATUS_CONFIRMED
 
     db.session.commit()
     logger.info("Confirmed reservations for order %s", order_id)
@@ -149,7 +149,7 @@ def confirm_reservation(order_id):
 def release_reservation(order_id):
     """Release reservations for a failed/cancelled order."""
     reservations = Reservation.query.filter_by(
-        order_id=order_id, status="reserved"
+        order_id=order_id, status=Reservation.STATUS_RESERVED
     ).all()
     if not reservations:
         return jsonify({"error": "No reservations found for order"}), 404
@@ -158,7 +158,7 @@ def release_reservation(order_id):
         item = InventoryItem.query.filter_by(product_id=res.product_id).first()
         if item:
             item.reserved -= res.quantity
-        res.status = "released"
+        res.status = Reservation.STATUS_RELEASED
 
     db.session.commit()
     logger.info("Released reservations for order %s", order_id)
