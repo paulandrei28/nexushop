@@ -13,7 +13,13 @@ export class CartService {
     this.items().reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
   );
 
-  addItem(productId: string, productName: string, unitPrice: number): void {
+  addItem(
+    productId: string,
+    productName: string,
+    unitPrice: number,
+    imageUrl?: string | null,
+    quantity = 1
+  ): void {
     const current = this.items();
     const existing = current.find((item) => item.productId === productId);
 
@@ -21,14 +27,14 @@ export class CartService {
       this.items.set(
         current.map((item) =>
           item.productId === productId
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + quantity, imageUrl: imageUrl ?? item.imageUrl }
             : item
         )
       );
     } else {
       this.items.set([
         ...current,
-        { productId, productName, unitPrice, quantity: 1 },
+        { productId, productName, unitPrice, quantity, imageUrl: imageUrl ?? null },
       ]);
     }
     this.saveCart();

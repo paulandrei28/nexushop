@@ -3,4 +3,5 @@ export interface CartItem {
   productName: string;
   unitPrice: number;
   quantity: number;
+  imageUrl?: string | null;
 }

@@ -17,6 +17,8 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY product-service/app ./app
 COPY shared ./shared
+RUN mkdir -p ./scripts
+COPY scripts/seed_data.py scripts/demo-products.json ./scripts/
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1

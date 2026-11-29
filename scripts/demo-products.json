@@ -1,0 +1,122 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Mechanical Keyboard",
+    "description": "Tactile blue switches, a compact aluminum frame, and warm white backlighting.",
+    "price": 89.99,
+    "category": "Electronics",
+    "image_url": "/demo-products/keyboard.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "name": "Wireless Mouse",
+    "description": "A quiet, ergonomic mouse with precise tracking and USB-C charging.",
+    "price": 34.99,
+    "category": "Electronics",
+    "image_url": "/demo-products/mouse.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "name": "USB-C Hub",
+    "description": "Seven useful ports in a slim aluminum hub for your everyday setup.",
+    "price": 29.99,
+    "category": "Electronics",
+    "image_url": "/demo-products/hub.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "name": "Standing Desk Mat",
+    "description": "A cushioned, easy-clean mat that makes long standing sessions more comfortable.",
+    "price": 44.99,
+    "category": "Office",
+    "image_url": "/demo-products/mat.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "name": "Monitor Arm",
+    "description": "A smooth gas-spring arm that frees up desk space for displays up to 32 inches.",
+    "price": 69.99,
+    "category": "Office",
+    "image_url": "/demo-products/monitor-arm.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "name": "Noise Cancelling Headphones",
+    "description": "Focused listening, soft over-ear cushions, and up to 30 hours of battery life.",
+    "price": 149.99,
+    "category": "Audio",
+    "image_url": "/demo-products/headphones.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "name": "Webcam HD 1080p",
+    "description": "A clear full-HD picture with autofocus, a built-in microphone, and privacy cover.",
+    "price": 54.99,
+    "category": "Electronics",
+    "image_url": "/demo-products/webcam.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "name": "Desk Organizer",
+    "description": "A thoughtfully divided bamboo organizer for the small things on your desk.",
+    "price": 24.99,
+    "category": "Office",
+    "image_url": "/demo-products/organizer.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "name": "Portable SSD 1TB",
+    "description": "Fast, compact storage with a durable shell for files on the move.",
+    "price": 89.99,
+    "category": "Storage",
+    "image_url": "/demo-products/ssd.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "name": "Cable Management Kit",
+    "description": "Reusable ties and low-profile clips to keep a busy desk looking calm.",
+    "price": 14.99,
+    "category": "Office",
+    "image_url": "/demo-products/cables.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000011",
+    "name": "Ergonomic Laptop Stand",
+    "description": "A stable, height-raising stand with a light footprint and open airflow.",
+    "price": 59.99,
+    "category": "Office",
+    "image_url": "/demo-products/laptop-stand.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "name": "Warm Glow Desk Lamp",
+    "description": "A compact task lamp with an adjustable arm and a soft, even pool of light.",
+    "price": 48.00,
+    "category": "Office",
+    "image_url": "/demo-products/desk-lamp.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "name": "Compact Bluetooth Speakers",
+    "description": "Balanced stereo sound in a pair of small speakers with a clean fabric finish.",
+    "price": 89.00,
+    "category": "Audio",
+    "image_url": "/demo-products/speakers.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000014",
+    "name": "65W USB-C Charger",
+    "description": "One compact charger for a laptop, tablet, and phone, with smart power delivery.",
+    "price": 39.00,
+    "category": "Electronics",
+    "image_url": "/demo-products/charger.svg"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000015",
+    "name": "Felt Laptop Sleeve",
+    "description": "A soft charcoal sleeve with a secure flap and a slim everyday profile.",
+    "price": 42.00,
+    "category": "Accessories",
+    "image_url": "/demo-products/sleeve.svg"
+  }
+]

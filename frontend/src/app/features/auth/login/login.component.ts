@@ -27,6 +27,7 @@ import { NotificationService } from '../../../core/services/notification.service
               class="form-control"
               [(ngModel)]="email"
               name="email"
+              autocomplete="email"
               placeholder="you&#64;example.com"
               required
             />
@@ -40,6 +41,7 @@ import { NotificationService } from '../../../core/services/notification.service
               class="form-control"
               [(ngModel)]="password"
               name="password"
+              autocomplete="current-password"
               placeholder="Min. 8 characters"
               required
             />

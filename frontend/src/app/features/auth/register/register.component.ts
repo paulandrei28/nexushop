@@ -27,6 +27,7 @@ import { NotificationService } from '../../../core/services/notification.service
               class="form-control"
               [(ngModel)]="name"
               name="name"
+              autocomplete="name"
               placeholder="John Doe"
               required
             />
@@ -40,6 +41,7 @@ import { NotificationService } from '../../../core/services/notification.service
               class="form-control"
               [(ngModel)]="email"
               name="email"
+              autocomplete="email"
               placeholder="you&#64;example.com"
               required
             />
@@ -53,7 +55,9 @@ import { NotificationService } from '../../../core/services/notification.service
               class="form-control"
               [(ngModel)]="password"
               name="password"
+              autocomplete="new-password"
               placeholder="Min. 8 characters"
+              minlength="8"
               required
             />
           </div>
@@ -64,11 +68,16 @@ import { NotificationService } from '../../../core/services/notification.service
               id="confirmPassword"
               type="password"
               class="form-control"
+              [class.error]="confirmPassword.length > 0 && confirmPassword !== password"
               [(ngModel)]="confirmPassword"
               name="confirmPassword"
+              autocomplete="new-password"
               placeholder="Re-enter password"
               required
             />
+            @if (confirmPassword.length > 0 && confirmPassword !== password) {
+              <p class="form-error">Make sure both passwords match.</p>
+            }
           </div>
 
           <button

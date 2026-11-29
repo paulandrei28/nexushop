@@ -61,6 +61,7 @@ services:
     environment:
       DATABASE_URL: postgresql://ecommerce:ecommerce_secret@postgres:5432/products_db
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INVENTORY_SERVICE_URL: http://inventory-service:8000
       SERVICE_NAME: product-service
       LOG_LEVEL: INFO
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
