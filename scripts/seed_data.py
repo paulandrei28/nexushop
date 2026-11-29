@@ -52,7 +52,9 @@ def seed_inventory(products):
         except (HTTPError, URLError) as error:
             print(f"Could not seed stock for {product.name}: {error}")
 
-    print(f"Seeded stock for {seeded} products; left {existing} existing entries alone.")
+    print(
+        f"Seeded stock for {seeded} products; left {existing} existing entries alone."
+    )
 
 
 def seed():
